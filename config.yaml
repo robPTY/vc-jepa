@@ -1,0 +1,35 @@
+epochs: 50
+seed: 60
+wandb:
+  enabled: false
+  project: vc-jepa
+  entity: null
+  mode: null
+bs: 256
+device: cuda
+selection_metric: val_lejepa
+objective: lejepa
+lamb: 0.02
+neur_enc_lr: 2e-3
+neur_enc_weight_decay: 5e-2
+predictor_lr: 3e-4
+predictor_weight_decay: 5e-2
+embedding_dim: 128
+neural_hidden_dim: 256
+neural_input_dim: 1024
+population_specific: true
+standardize_responses: true
+predictor_type: vit
+predictor_hidden_dim: 256
+predictor_dropout: 0.1
+vit_config:
+  num_layers: 2
+  num_heads: 4
+  include_global_token: true
+features_path: "/features/dinov3-vitb16-lvd1689m-256/monkeyN-it-v1/global-patch-tokens-fp16/train.npz"
+val_features_path: "/features/dinov3-vitb16-lvd1689m-256/monkeyN-it-v1/global-patch-tokens-fp16/val.npz"
+responses_path: "/data/prepared/monkeyN-all-v1/responses.npz"
+pretrain_responses_paths:
+  - ${responses_path}
+checkpoint_root: "/checkpoints"
+run_name: VIT256_GLOBAL_ALL_MONKEY_N_JEPA128_SEED${seed}

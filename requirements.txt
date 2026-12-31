@@ -1,0 +1,9 @@
+modal
+torch
+numpy
+wandb
+hydra-core
+Pillow
+torchvision
+tqdm
+h5py
