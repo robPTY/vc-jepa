@@ -50,11 +50,19 @@ def _train(cfg, checkpoint_callback, stack):
     # ----------------------------------
     # Datasets and dataloaders
     # ----------------------------------
-    train_ds = CachedTVSDDataset(
-        cfg, expected_split="train",
-        response_paths=cfg.pretrain_responses_paths,
-        response_width=cfg.neural_input_dim,
-    )
+    if cfg.get("dataset") == "eeg2":
+        from data.eeg2_dataset import EEG2Dataset
+
+        train_ds = EEG2Dataset(cfg)
+        cfg.pretraining_protocol = train_ds.manifest
+        width = train_ds.width
+    else:
+        train_ds = CachedTVSDDataset(
+            cfg, expected_split="train",
+            response_paths=cfg.pretrain_responses_paths,
+            response_width=cfg.neural_input_dim,
+        )
+        width = train_ds.responses.shape[-1]
     val_ds = None if final_epoch else CachedTVSDDataset(
         cfg,
         expected_split="val",
@@ -73,7 +81,8 @@ def _train(cfg, checkpoint_callback, stack):
     # Models and loss
     # ----------------------------------
     neur_enc = NeuralEncoder(
-        num_channels=train_ds.responses.shape[-1],
+        num_channels=width,
+        architecture=cfg.get("neural_encoder_type", "mlp"),
         hidden_dim=cfg.neural_hidden_dim,
         embedding_dim=cfg.embedding_dim,
         population_channels=train_ds.population_channels if cfg.get("population_specific", False) else None,

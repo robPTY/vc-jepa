@@ -1,0 +1,23 @@
+epochs: 50
+seed: 48
+bs: 256
+device: cuda
+lamb: 0.02
+neur_enc_lr: 2e-3
+neur_enc_weight_decay: 5e-2
+predictor_lr: 3e-4
+predictor_weight_decay: 5e-2
+embedding_dim: 128
+neural_hidden_dim: 256
+population_specific: true
+predictor_type: vit
+predictor_hidden_dim: 256
+predictor_dropout: 0.1
+vit_config:
+  num_layers: 2
+  num_heads: 4
+  include_global_token: true
+objective: lejepa
+selection_metric: final_epoch
+dataset: eeg2
+neural_encoder_type: mlp
